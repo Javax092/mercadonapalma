@@ -1,0 +1,12 @@
+{
+  "name": "Mercado na Palma da Mão",
+  "short_name": "Mercado Palma",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f7f8fa",
+  "theme_color": "#1f6f54",
+  "description": "Controle de estoque SaaS para mercadinhos.",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false,
+  "icons": []
+}

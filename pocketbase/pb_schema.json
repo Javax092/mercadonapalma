@@ -1,0 +1,576 @@
+[
+  {
+    "id": "_pb_users_auth_",
+    "name": "users",
+    "type": "auth",
+    "system": false,
+    "schema": [
+      {
+        "id": "users_name",
+        "name": "name",
+        "type": "text",
+        "system": false,
+        "required": false,
+        "unique": false,
+        "options": {
+          "min": null,
+          "max": null,
+          "pattern": ""
+        }
+      },
+      {
+        "id": "users_company",
+        "name": "company",
+        "type": "relation",
+        "system": false,
+        "required": false,
+        "unique": false,
+        "options": {
+          "collectionId": "companies_col",
+          "cascadeDelete": false,
+          "minSelect": null,
+          "maxSelect": 1,
+          "displayFields": ["name"]
+        }
+      },
+      {
+        "id": "users_role",
+        "name": "role",
+        "type": "select",
+        "system": false,
+        "required": false,
+        "unique": false,
+        "options": {
+          "maxSelect": 1,
+          "values": ["owner", "manager", "employee", "viewer"]
+        }
+      },
+      {
+        "id": "users_active",
+        "name": "active",
+        "type": "bool",
+        "system": false,
+        "required": false,
+        "unique": false,
+        "options": {}
+      }
+    ],
+    "listRule": "@request.auth.id != '' && company = @request.auth.company",
+    "viewRule": "@request.auth.id != '' && (id = @request.auth.id || company = @request.auth.company)",
+    "createRule": "",
+    "updateRule": "@request.auth.id != '' && ((id = @request.auth.id && @request.auth.company = '') || (@request.auth.role = 'owner' && company = @request.auth.company))",
+    "deleteRule": "@request.auth.id != '' && @request.auth.role = 'owner' && company = @request.auth.company",
+    "options": {
+      "allowEmailAuth": true,
+      "allowOAuth2Auth": false,
+      "allowUsernameAuth": false,
+      "exceptEmailDomains": null,
+      "manageRule": null,
+      "minPasswordLength": 6,
+      "onlyEmailDomains": null,
+      "requireEmail": true
+    }
+  },
+  {
+    "id": "companies_col",
+    "name": "companies",
+    "type": "base",
+    "system": false,
+    "schema": [
+      {
+        "id": "companies_name",
+        "name": "name",
+        "type": "text",
+        "system": false,
+        "required": true,
+        "unique": false,
+        "options": {
+          "min": null,
+          "max": null,
+          "pattern": ""
+        }
+      },
+      {
+        "id": "companies_document",
+        "name": "document",
+        "type": "text",
+        "system": false,
+        "required": false,
+        "unique": false,
+        "options": {
+          "min": null,
+          "max": null,
+          "pattern": ""
+        }
+      },
+      {
+        "id": "companies_phone",
+        "name": "phone",
+        "type": "text",
+        "system": false,
+        "required": false,
+        "unique": false,
+        "options": {
+          "min": null,
+          "max": null,
+          "pattern": ""
+        }
+      },
+      {
+        "id": "companies_city",
+        "name": "city",
+        "type": "text",
+        "system": false,
+        "required": false,
+        "unique": false,
+        "options": {
+          "min": null,
+          "max": null,
+          "pattern": ""
+        }
+      },
+      {
+        "id": "companies_owner",
+        "name": "owner",
+        "type": "relation",
+        "system": false,
+        "required": true,
+        "unique": false,
+        "options": {
+          "collectionId": "_pb_users_auth_",
+          "cascadeDelete": false,
+          "minSelect": null,
+          "maxSelect": 1,
+          "displayFields": ["email", "name"]
+        }
+      },
+      {
+        "id": "companies_active",
+        "name": "active",
+        "type": "bool",
+        "system": false,
+        "required": false,
+        "unique": false,
+        "options": {}
+      },
+      {
+        "id": "companies_plan",
+        "name": "plan",
+        "type": "select",
+        "system": false,
+        "required": false,
+        "unique": false,
+        "options": {
+          "maxSelect": 1,
+          "values": ["free", "starter", "pro"]
+        }
+      },
+      {
+        "id": "companies_allow_negative",
+        "name": "allow_negative_stock",
+        "type": "bool",
+        "system": false,
+        "required": false,
+        "unique": false,
+        "options": {}
+      },
+      {
+        "id": "companies_default_min",
+        "name": "default_min_stock",
+        "type": "number",
+        "system": false,
+        "required": false,
+        "unique": false,
+        "options": {"min": 0, "max": null, "noDecimal": false}
+      },
+      {
+        "id": "companies_demo_mode",
+        "name": "demo_mode",
+        "type": "bool",
+        "system": false,
+        "required": false,
+        "unique": false,
+        "options": {}
+      }
+    ],
+    "listRule": "@request.auth.id != '' && id = @request.auth.company",
+    "viewRule": "@request.auth.id != '' && (id = @request.auth.company || owner = @request.auth.id)",
+    "createRule": "@request.auth.id != '' && @request.auth.company = '' && owner = @request.auth.id",
+    "updateRule": "@request.auth.id != '' && @request.auth.role = 'owner' && id = @request.auth.company",
+    "deleteRule": null,
+    "options": {}
+  },
+  {
+    "id": "products_col",
+    "name": "products",
+    "type": "base",
+    "system": false,
+    "schema": [
+      {
+        "id": "products_company",
+        "name": "company",
+        "type": "relation",
+        "system": false,
+        "required": true,
+        "unique": false,
+        "options": {
+          "collectionId": "companies_col",
+          "cascadeDelete": false,
+          "minSelect": null,
+          "maxSelect": 1,
+          "displayFields": ["name"]
+        }
+      },
+      {
+        "id": "products_name",
+        "name": "name",
+        "type": "text",
+        "system": false,
+        "required": true,
+        "unique": false,
+        "options": {
+          "min": null,
+          "max": null,
+          "pattern": ""
+        }
+      },
+      {
+        "id": "products_barcode",
+        "name": "barcode",
+        "type": "text",
+        "system": false,
+        "required": false,
+        "unique": false,
+        "options": {
+          "min": null,
+          "max": null,
+          "pattern": ""
+        }
+      },
+      {
+        "id": "products_category",
+        "name": "category",
+        "type": "text",
+        "system": false,
+        "required": false,
+        "unique": false,
+        "options": {
+          "min": null,
+          "max": null,
+          "pattern": ""
+        }
+      },
+      {
+        "id": "products_cost_price",
+        "name": "cost_price",
+        "type": "number",
+        "system": false,
+        "required": true,
+        "unique": false,
+        "options": {
+          "min": 0,
+          "max": null,
+          "noDecimal": false
+        }
+      },
+      {
+        "id": "products_sale_price",
+        "name": "sale_price",
+        "type": "number",
+        "system": false,
+        "required": true,
+        "unique": false,
+        "options": {
+          "min": 0,
+          "max": null,
+          "noDecimal": false
+        }
+      },
+      {
+        "id": "products_current_stock",
+        "name": "current_stock",
+        "type": "number",
+        "system": false,
+        "required": true,
+        "unique": false,
+        "options": {
+          "min": null,
+          "max": null,
+          "noDecimal": false
+        }
+      },
+      {
+        "id": "products_min_stock",
+        "name": "min_stock",
+        "type": "number",
+        "system": false,
+        "required": true,
+        "unique": false,
+        "options": {
+          "min": 0,
+          "max": null,
+          "noDecimal": false
+        }
+      },
+      {
+        "id": "products_unit",
+        "name": "unit",
+        "type": "select",
+        "system": false,
+        "required": true,
+        "unique": false,
+        "options": {
+          "maxSelect": 1,
+          "values": ["un", "kg", "g", "l", "ml", "cx"]
+        }
+      },
+      {
+        "id": "products_active",
+        "name": "active",
+        "type": "bool",
+        "system": false,
+        "required": false,
+        "unique": false,
+        "options": {}
+      }
+    ],
+    "listRule": "@request.auth.id != '' && @request.auth.active = true && company = @request.auth.company",
+    "viewRule": "@request.auth.id != '' && @request.auth.active = true && company = @request.auth.company",
+    "createRule": "@request.auth.id != '' && @request.auth.active = true && (@request.auth.role = 'owner' || @request.auth.role = 'manager') && company = @request.auth.company",
+    "updateRule": "@request.auth.id != '' && @request.auth.active = true && (@request.auth.role = 'owner' || @request.auth.role = 'manager') && company = @request.auth.company",
+    "deleteRule": null,
+    "indexes": [
+      "CREATE UNIQUE INDEX `idx_products_company_barcode` ON `products` (`company`, `barcode`) WHERE `barcode` != ''"
+    ],
+    "options": {}
+  },
+  {
+    "id": "stock_movements_col",
+    "name": "stock_movements",
+    "type": "base",
+    "system": false,
+    "schema": [
+      {
+        "id": "mov_company",
+        "name": "company",
+        "type": "relation",
+        "system": false,
+        "required": true,
+        "unique": false,
+        "options": {
+          "collectionId": "companies_col",
+          "cascadeDelete": false,
+          "minSelect": null,
+          "maxSelect": 1,
+          "displayFields": ["name"]
+        }
+      },
+      {
+        "id": "mov_product",
+        "name": "product",
+        "type": "relation",
+        "system": false,
+        "required": true,
+        "unique": false,
+        "options": {
+          "collectionId": "products_col",
+          "cascadeDelete": false,
+          "minSelect": null,
+          "maxSelect": 1,
+          "displayFields": ["name"]
+        }
+      },
+      {
+        "id": "mov_type",
+        "name": "type",
+        "type": "select",
+        "system": false,
+        "required": true,
+        "unique": false,
+        "options": {
+          "maxSelect": 1,
+          "values": ["entrada", "saida", "ajuste"]
+        }
+      },
+      {
+        "id": "mov_quantity",
+        "name": "quantity",
+        "type": "number",
+        "system": false,
+        "required": true,
+        "unique": false,
+        "options": {
+          "min": 0,
+          "max": null,
+          "noDecimal": false
+        }
+      },
+      {
+        "id": "mov_reason",
+        "name": "reason",
+        "type": "text",
+        "system": false,
+        "required": false,
+        "unique": false,
+        "options": {
+          "min": null,
+          "max": null,
+          "pattern": ""
+        }
+      },
+      {
+        "id": "mov_unit_cost",
+        "name": "unit_cost",
+        "type": "number",
+        "system": false,
+        "required": false,
+        "unique": false,
+        "options": {
+          "min": 0,
+          "max": null,
+          "noDecimal": false
+        }
+      },
+      {
+        "id": "mov_total_value",
+        "name": "total_value",
+        "type": "number",
+        "system": false,
+        "required": false,
+        "unique": false,
+        "options": {
+          "min": 0,
+          "max": null,
+          "noDecimal": false
+        }
+      },
+      {
+        "id": "mov_created_by",
+        "name": "created_by",
+        "type": "relation",
+        "system": false,
+        "required": true,
+        "unique": false,
+        "options": {
+          "collectionId": "_pb_users_auth_",
+          "cascadeDelete": false,
+          "minSelect": null,
+          "maxSelect": 1,
+          "displayFields": ["email", "name"]
+        }
+      },
+      {
+        "id": "mov_previous_stock",
+        "name": "previous_stock",
+        "type": "number",
+        "system": false,
+        "required": false,
+        "unique": false,
+        "options": {"min": null, "max": null, "noDecimal": false}
+      },
+      {
+        "id": "mov_resulting_stock",
+        "name": "resulting_stock",
+        "type": "number",
+        "system": false,
+        "required": false,
+        "unique": false,
+        "options": {"min": null, "max": null, "noDecimal": false}
+      }
+    ],
+    "listRule": "@request.auth.id != '' && @request.auth.active = true && company = @request.auth.company",
+    "viewRule": "@request.auth.id != '' && @request.auth.active = true && company = @request.auth.company",
+    "createRule": null,
+    "updateRule": null,
+    "deleteRule": null,
+    "indexes": [
+      "CREATE INDEX `idx_movements_company_created` ON `stock_movements` (`company`, `created`)",
+      "CREATE INDEX `idx_movements_product_created` ON `stock_movements` (`product`, `created`)"
+    ],
+    "options": {}
+  },
+  {
+    "id": "audit_logs_col",
+    "name": "audit_logs",
+    "type": "base",
+    "system": false,
+    "schema": [
+      {
+        "id": "audit_company",
+        "name": "company",
+        "type": "relation",
+        "system": false,
+        "required": true,
+        "unique": false,
+        "options": {
+          "collectionId": "companies_col",
+          "cascadeDelete": false,
+          "minSelect": null,
+          "maxSelect": 1,
+          "displayFields": ["name"]
+        }
+      },
+      {
+        "id": "audit_user",
+        "name": "user",
+        "type": "relation",
+        "system": false,
+        "required": false,
+        "unique": false,
+        "options": {
+          "collectionId": "_pb_users_auth_",
+          "cascadeDelete": false,
+          "minSelect": null,
+          "maxSelect": 1,
+          "displayFields": ["name"]
+        }
+      },
+      {
+        "id": "audit_action",
+        "name": "action",
+        "type": "text",
+        "system": false,
+        "required": true,
+        "unique": false,
+        "options": {"min": 1, "max": 80, "pattern": ""}
+      },
+      {
+        "id": "audit_entity_type",
+        "name": "entity_type",
+        "type": "text",
+        "system": false,
+        "required": true,
+        "unique": false,
+        "options": {"min": 1, "max": 80, "pattern": ""}
+      },
+      {
+        "id": "audit_entity_id",
+        "name": "entity_id",
+        "type": "text",
+        "system": false,
+        "required": false,
+        "unique": false,
+        "options": {"min": null, "max": 40, "pattern": ""}
+      },
+      {
+        "id": "audit_metadata",
+        "name": "metadata",
+        "type": "json",
+        "system": false,
+        "required": false,
+        "unique": false,
+        "options": {"maxSize": 10000}
+      }
+    ],
+    "listRule": "@request.auth.id != '' && @request.auth.active = true && @request.auth.role = 'owner' && company = @request.auth.company",
+    "viewRule": "@request.auth.id != '' && @request.auth.active = true && @request.auth.role = 'owner' && company = @request.auth.company",
+    "createRule": null,
+    "updateRule": null,
+    "deleteRule": null,
+    "indexes": [
+      "CREATE INDEX `idx_audit_company_created` ON `audit_logs` (`company`, `created`)",
+      "CREATE INDEX `idx_audit_entity` ON `audit_logs` (`entity_type`, `entity_id`)"
+    ],
+    "options": {}
+  }
+]

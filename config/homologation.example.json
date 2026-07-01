@@ -1,0 +1,4 @@
+{
+  "APP_ENV": "homologation",
+  "POCKETBASE_URL": "https://SUBSTITUA-PELA-API-DE-HOMOLOGACAO"
+}

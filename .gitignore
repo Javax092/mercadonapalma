@@ -1,0 +1,16 @@
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+
+pb_data/
+n8n_data/
+
+.idea/
+.vscode/
+*.iml
+
+# Arquivos reais de ambiente; mantenha apenas os exemplos versionados.
+config/homologation.json
+config/production.json

@@ -1,0 +1,28 @@
+services:
+  pocketbase:
+    image: ghcr.io/muchobien/pocketbase:0.22.21
+    container_name: mercado_pocketbase
+    restart: unless-stopped
+    ports:
+      - "8090:8090"
+    volumes:
+      - ./pb_data:/pb_data
+      - ./pb_hooks:/pb_hooks
+      - ./pb_migrations:/pb_migrations
+    environment:
+      TZ: America/Manaus
+
+  n8n:
+    image: n8nio/n8n:1.94.1
+    container_name: mercado_n8n
+    restart: unless-stopped
+    ports:
+      - "5679:5678"
+    volumes:
+      - ./n8n_data:/home/node/.n8n
+    environment:
+      TZ: America/Manaus
+      GENERIC_TIMEZONE: America/Manaus
+      N8N_HOST: localhost
+      N8N_PORT: 5678
+      N8N_PROTOCOL: http
